@@ -1,0 +1,7 @@
+# Standard-Zusammenstellung schaetzung: Lösungsskizze mit Aufwandsschätzung für den Modus
+# `create --estimate` — nur die Schätz-Bausteine, Sicht intern, weil 21 nur dort steht.
+# Format: documents/decisions/0002-vorlage-kopf-und-zuordnung.md; Modus und Auswahl der Bausteine:
+# documents/decisions/0019-schaetzmodus.md
+titel: Lösungsskizze und Aufwandsschätzung
+sicht: intern
+bausteine: [01-zweck, 03-ziele-nichtziele, 04-anforderungen, 05-ablauf, 10-annahmen, 11-beteiligte, 12-loesungsueberblick, 17-komponenten, 21-aufwand-kalkulation, 22-offene-punkte]

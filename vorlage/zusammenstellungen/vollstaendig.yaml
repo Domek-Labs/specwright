@@ -1,0 +1,8 @@
+# Alles Vorhandene in einer internen Fassung: jeder Baustein unter documents/bausteine/, dessen stand
+# nicht vorlage ist, in Nummernfolge. bausteine bleibt leer und wird nicht gepflegt; felder und feld_
+# gibt es hier nicht. Format: documents/decisions/0002-vorlage-kopf-und-zuordnung.md; Format
+# vollstaendig: documents/decisions/0015-einordnung-ai-act.md.
+titel: Vollständige Fassung
+sicht: intern
+format: vollstaendig
+bausteine: []

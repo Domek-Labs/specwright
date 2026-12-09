@@ -1,0 +1,25 @@
+# Rechtsstand für die erste Einordnung nach EU AI Act. Gelesen von scripts/einordnung.py und vom
+# Gate einordnung, immer hier im Plugin; ins Vorhaben wird die Datei nie kopiert, damit dort kein
+# alter Stand liegen bleibt. Format: YAML-Teilmenge aus
+# documents/decisions/0002-vorlage-kopf-und-zuordnung.md, Inhalt und Pflege:
+# documents/decisions/0015-einordnung-ai-act.md.
+#
+# Ändert sich das Recht, ändert sich nur diese Datei: stand, quelle und die Listen. Listenwerte
+# ohne Komma, Doppelpunkt, Anführungszeichen und #. Die Namen stehen in derselben Reihenfolge wie
+# ihre Kennungen und decken je den ganzen Punkt ab. anhang_i ist der Weg über ein Produkt nach
+# Anhang I, anhang_iii die Bereiche nach Anhang III; beide wählt der Schritt hochrisiko.
+#
+# Eine Frist ist `<JJJJ-MM-TT> <Kennung>`. Die Kennung ist ein Schritt der Einordnung (verboten,
+# hochrisiko, transparenz, gpai) oder `<schritt>-<bezug>`. Beginnt der Bezug mit einem Bereich,
+# einem Fall oder dem Namen einer Liste (anhang-i, anhang-iii), gilt die Frist nur, wenn dieser
+# gewählt ist; jeder andere Bezug gilt für den ganzen Schritt.
+# Erste Einschätzung, keine Rechtsberatung.
+stand: 2026-11-18
+quelle: Verordnung (EU) 2024/1689 in der Fassung der Verordnung (EU) 2026/1744
+anhang_iii: [biometrie, kritische-infrastruktur, bildung, beschaeftigung, grunddienste, strafverfolgung, migration, justiz-demokratie]
+anhang_iii_namen: [Biometrische Fernidentifizierung und Kategorisierung von Personen und Emotionserkennung, Sicherheitsbauteile für digitale Infrastruktur und Straßenverkehr und die Versorgung mit Wasser und Energie, Zugang zu Bildung und Bewertung von Lernenden und Aufsicht bei Prüfungen, Personalauswahl und Entscheidungen über Beschäftigte und deren Überwachung, Öffentliche Leistungen und Kreditwürdigkeit und Lebens- oder Krankenversicherung und Notrufe, Strafverfolgung durch Behörden, Migration und Asyl und Grenzkontrolle, Unterstützung von Gerichten und Einfluss auf Wahlen]
+anhang_i: [anhang-i]
+anhang_i_namen: [Sicherheitsbauteil eines Produkts oder selbst ein Produkt nach Anhang I mit Konformitätsbewertung durch Dritte]
+transparenz_faelle: [interaktion, synthetische-inhalte, emotion-biometrie, deepfake, oeffentliche-texte]
+hochrisiko_pflichten: [risikomanagement, daten-governance, technische-dokumentation, protokollierung, information-betreiber, menschliche-aufsicht, genauigkeit-robustheit-sicherheit, qualitaetsmanagement, konformitaetsbewertung, registrierung, beobachtung-nach-inverkehrbringen, betreiberpflichten, grundrechte-folgenabschaetzung]
+fristen: [2025-02-02 verboten, 2026-12-02 verboten-ergaenzt, 2025-08-02 gpai, 2027-08-02 gpai-bestandsmodelle, 2026-08-02 transparenz, 2026-12-02 transparenz-synthetische-inhalte-bestand, 2027-12-02 hochrisiko-anhang-iii, 2028-08-02 hochrisiko-anhang-i]

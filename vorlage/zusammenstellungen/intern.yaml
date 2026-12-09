@@ -1,0 +1,4 @@
+# Standard-Zusammenstellung intern — Format: documents/decisions/0002-vorlage-kopf-und-zuordnung.md
+titel: Interne Spezifikation
+sicht: intern
+bausteine: [01-zweck, 02-nutzer, 03-ziele-nichtziele, 04-anforderungen, 05-ablauf, 06-abnahme, 07-randbedingungen, 08-umgebung-kunde, 09-zulieferungen, 10-annahmen, 11-beteiligte, 12-loesungsueberblick, 13-schnittstellen, 14-betrieb-uebergabe, 15-zugang-sicherung, 16-datenmodell, 17-komponenten, 18-risiken, 19-risiken-intern, 20-verworfene-alternativen, 21-aufwand-kalkulation, 22-offene-punkte, 23-offene-punkte-intern, 24-wertekette, 25-einschaetzung-beteiligte, 26-werte-im-system, 27-prompt-spezifikation, 28-einfuehrung-akzeptanz, 29-einordnung-ai-act, 30-einordnung-kurz]

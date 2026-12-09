@@ -1,0 +1,23 @@
+specwright
+Copyright 2026 Dominik Scheinecker
+
+Lizenziert unter der Apache License, Version 2.0 (siehe LICENSE).
+
+Quellen und Drittkomponenten
+----------------------------
+
+Verordnung (EU) 2024/1689
+  Die Angaben in vorlage/recht/ai-act.yaml — Bereiche, Fälle, Pflichtenbereiche und Fristen — sind
+  aus der Verordnung (EU) 2024/1689 in der Fassung der Verordnung (EU) 2026/1744 übernommen.
+  Quelle: das Rechtsportal EUR-Lex der Europäischen Union. Rechtstexte der EU dürfen mit Nennung der
+  Quelle weiterverwendet werden. Verbindlich ist nur der Text im Amtsblatt.
+
+Mermaid (MIT-Lizenz)
+  scripts/ausgabe_html.py bindet Mermaid 10.9.1 zur Laufzeit aus einem CDN in die erzeugten
+  HTML-Dateien ein (https://github.com/mermaid-js/mermaid). Mermaid wird mit diesem Repository nicht
+  weitergegeben.
+
+IEEE Std 7000-2021
+  Der Begriff „EVR“ (ethical value requirement) stammt aus der Norm IEEE Std 7000-2021, „IEEE
+  Standard Model Process for Addressing Ethical Concerns during System Design“. specwright verwendet
+  den Begriff und nennt die Norm als Quelle; Text der Norm ist nicht enthalten.

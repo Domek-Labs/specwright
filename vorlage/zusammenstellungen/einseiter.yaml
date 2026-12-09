@@ -1,0 +1,22 @@
+# Einseiter: das Vorhaben auf einer Seite, für Kickoff und Statusrunde mit Lenkungskreis und
+# Auftraggeber. Format: documents/decisions/0002-vorlage-kopf-und-zuordnung.md; Format einseiter,
+# Felder, Feldregel und Dateiname: documents/decisions/0014-einseiter.md.
+# Je Feld höchstens vier Blöcke (Absatz, Listenpunkt, Zitat, Tabellenzeile) wörtlich aus den
+# genannten Bausteinen, in deren Reihenfolge; ein Feld ohne Inhalt zeigt [offen]. feld_a gehört
+# zum ersten Namen in felder, feld_b zum zweiten und so fort.
+titel: Vorhaben auf einer Seite
+sicht: auftraggeber
+format: einseiter
+felder: [Zweck und Grenzen, Beteiligte und Betroffene, Ablauf und Daten, Lösungsweg, Werte und Anforderungen, Abnahme, Was schiefgehen kann, Termine und Zulieferungen, Betrieb und laufende Kosten, Annahme im Betrieb, Einordnung EU AI Act]
+feld_a: [01-zweck, 03-ziele-nichtziele]
+feld_b: [11-beteiligte, 02-nutzer]
+feld_c: [05-ablauf, 16-datenmodell]
+feld_d: [12-loesungsueberblick, 17-komponenten]
+feld_e: [24-wertekette, 26-werte-im-system]
+feld_f: [06-abnahme]
+feld_g: [18-risiken]
+feld_h: [09-zulieferungen]
+feld_i: [14-betrieb-uebergabe]
+feld_j: [28-einfuehrung-akzeptanz]
+feld_k: [30-einordnung-kurz]
+bausteine: [01-zweck, 02-nutzer, 03-ziele-nichtziele, 05-ablauf, 06-abnahme, 09-zulieferungen, 11-beteiligte, 12-loesungsueberblick, 14-betrieb-uebergabe, 16-datenmodell, 17-komponenten, 18-risiken, 24-wertekette, 26-werte-im-system, 28-einfuehrung-akzeptanz, 30-einordnung-kurz]

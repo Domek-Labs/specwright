@@ -1,0 +1,8 @@
+# Beispielvorhaben für den Schätzmodus, erfunden. Konstellation aus Leitfrage K1 — Format:
+# documents/decisions/0011-gespraech-und-befehle.md; Einheit der Schätzung — documents/decisions/0019-schaetzmodus.md
+konstellation: direkt
+schaetzung:
+  zeit: eigen-mit-ki
+  raster: 0,25
+  pauschale: 10 %
+  kalibrierung: [Beispielprojekt Alpha, Beispielprojekt Beta]

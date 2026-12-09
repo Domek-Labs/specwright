@@ -1,0 +1,6 @@
+# Standard-Zusammenstellung endkunde — Format: documents/decisions/0002-vorlage-kopf-und-zuordnung.md
+titel: Leistungsbeschreibung
+sicht: endkunde
+# Seite „Management Summary“ nach dem Titel: documents/decisions/0018-management-summary.md
+zusammenfassung: ja
+bausteine: [01-zweck, 02-nutzer, 03-ziele-nichtziele, 04-anforderungen, 05-ablauf, 06-abnahme, 08-umgebung-kunde, 09-zulieferungen, 10-annahmen, 12-loesungsueberblick, 13-schnittstellen, 14-betrieb-uebergabe, 15-zugang-sicherung, 18-risiken, 22-offene-punkte, 30-einordnung-kurz]

@@ -1,0 +1,8 @@
+{
+  "name": "specwright",
+  "description": "Führt ein Vorhaben vom ersten Gespräch bis zur übergabefähigen Spezifikation: Leitfragen, Bausteine als eigene Dokumente, Zusammenstellungen je Zielgruppe, Gates im Code.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Domek-Labs/specwright",
+  "repository": "https://github.com/Domek-Labs/specwright"
+}

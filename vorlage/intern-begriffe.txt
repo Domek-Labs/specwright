@@ -1,0 +1,12 @@
+# Interne Begriffe — blockiert in den Sichten endkunde und auftraggeber (scripts/zusammenstellen.py).
+# Format wie scripts/verlaufsspuren.txt: ein Begriff je Zeile, Leerzeilen und `#`-Zeilen zählen nicht.
+# Treffer als ganzes Wort bzw. ganze Wortfolge, Groß-/Kleinschreibung egal.
+# Im Vorhaben erweitern: eigene Begriffe in documents/intern-begriffe.txt — sie kommen hinzu.
+# Vertrag: documents/decisions/0009-zusammenstellen.md
+Stundensatz
+Marge
+Deckungsbeitrag
+Einkaufspreis
+Kalkulation
+Risikoaufschlag
+nur intern

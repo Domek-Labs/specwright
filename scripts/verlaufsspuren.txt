@@ -1,0 +1,13 @@
+# Verlaufsspuren für das Gate `verlauf` (scripts/gates.py verlauf).
+# Format und Regel: documents/decisions/0004-gates-aufruf-und-ausnahmen.md
+# Eine Phrase je Zeile; Teilstring, Groß-/Kleinschreibung egal.
+# Leerzeilen und Zeilen, die mit # beginnen, werden ignoriert.
+# Erweitern: Phrase als neue Zeile eintragen — keine Codeänderung nötig.
+
+Korrektur vom
+entschieden am
+zuvor stand
+ursprünglich
+neu begründet
+bisher nicht
+Stand vorher
