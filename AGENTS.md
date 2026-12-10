@@ -30,7 +30,7 @@ work-issue:
     command: "python3 -m unittest discover -s tests -q"
     paths:
       - "tests/**"
-  # Preset `balanced` (stagecrew model-presets.md) — gesetzt per /init-agents --models --preset balanced.
+  # Preset `balanced` (stagecrew model-presets.md).
   models:
     validator:   sonnet
     implementer: opus
