@@ -2,13 +2,12 @@
 """Leckprüfung: allgemeine, eingebaute Regeln gegen Lecks im Baum — Schlüsselformen, Tailnet-Hosts,
 Adressen aus dem CGNAT-Bereich (100.64/10), absolute Heimatpfade und E-Mail-Adressen.
 
-Vertrag: documents/decisions/0021-leckpruefung-und-naehe.md.
+Vertrag: documents/decisions/0021-leckpruefung.md.
 
 Die Regeln nennen nichts Privates und stehen deshalb im öffentlichen Baum; sie laufen überall, auch
-in der CI. Kunden-, Personen-, Organisations- und private Begriffe prüft dieses Skript nicht — dafür
-gibt es genau eine Liste, die private Liste des values-Gates (`client_terms.py`), lokal und vor dem
-Push über `werkzeug/pruefen.sh` und den Hook aus `werkzeug/hook-einrichten.sh`. specwright führt
-keine eigene Liste, liest keine aus einer Umgebungsvariablen und kennt keine Option dafür.
+in der CI, lokal über `werkzeug/pruefen.sh` und vor dem Push über den Hook aus
+`werkzeug/hook-einrichten.sh`. Das Skript führt keine Liste von Namen oder Begriffen, liest keine aus
+einer Umgebungsvariablen und kennt keine Option dafür.
 
 Aufruf:
     python3 werkzeug/leckpruefung.py [--repo <pfad>] [--verlauf <basis>]

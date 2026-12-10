@@ -10,7 +10,7 @@ work-issue:
   code_language: none
   # Gates und Zusammenstellung sind Python ohne Fremdpakete — das Plugin muss in jedem
   # Projektordner laufen, ohne dass dort etwas installiert wird.
-  # Dazu die allgemeine Leckprüfung (0021) — Kunden- und fremde Begriffe prüft lokal das values-Gate.
+  # Dazu die allgemeine Leckprüfung (0021).
   syntax_check: "git ls-files '*.py' | xargs -r -n1 python3 -m py_compile && git ls-files '*.sh' | xargs -r -n1 bash -n && python3 werkzeug/leckpruefung.py"
   smoke_test:
     gates: "python3 -m unittest discover -s tests -q"
@@ -51,9 +51,9 @@ work-issue:
     - "No new secrets in repo"
     - "Keine echten Kunden- oder Personendaten in Vorlagen, Beispielen oder Tests — nur erfundene, als Beispiel gekennzeichnete Daten"
     - "Eine Regel, deren Verletzung Schaden anrichtet, ist ein Skript in scripts/ — keine Anweisung im Skill-Text"
-    - "Kein fremder Fragenkatalog und kein fremdes Kurs- oder Schulungsmaterial, weder wörtlich noch eng umschrieben — Leitfragen sind eigene Formulierungen; `werkzeug/naehe.py` vor jeder Veröffentlichung"
+    - "Leitfragen sind eigene Formulierungen — jede fragt nach der Falle, die sie verhindert, oder nach dem Baustein, den sie füllt"
     - "Änderung an einer getroffenen Entscheidung erfordert einen Eintrag unter documents/decisions/"
-    - "Keine Verlaufsspuren in Doku und Entscheidungen — kein Datum der Entstehung, keine Vorgangsnummer, keine Person, kein Verweis auf einen bestimmten Lauf; `werkzeug/pruefen.sh` (allgemeine Regeln + Kundenbegriffe-Gate aus values) ist grün"
+    - "Keine Verlaufsspuren in Doku und Entscheidungen — kein Datum der Entstehung, keine Vorgangsnummer, keine Person, kein Verweis auf einen bestimmten Lauf; `werkzeug/pruefen.sh` ist grün"
     - "no_unconfigured_coauthors"
 
   default_oos:
@@ -128,7 +128,7 @@ vorlage/                     leere Bausteine mit Leitfragen, Glossar, Standard-Z
 tests/                       Selbsttests der Gates
 documents/                   Konzept und Entscheidungen
 werkzeug/                    Pflege des Repos, nicht Teil des Plugins (0021): Leckprüfung,
-                             Einstieg ins values-Gate, pre-push-Hook, Unabhängigkeitsprüfung
+                             lokaler Einstieg, pre-push-Hook
 ```
 
 ### Leading Decision
@@ -159,7 +159,7 @@ Dokument umgeschrieben — kein Nachtrag, keine Kette, kein Datum, keine Vorgang
   Bezeichner im Code dürfen deutsch sein und folgen den Fachbegriffen des Plugins (Baustein, Sicht,
   Zusammenstellung, Leitfrage …); innerhalb einer Datei einheitlich. Standardbibliothek und
   Python-Schlüsselwörter bleiben englisch (Entscheidung 0020).
-- Leitfragen sind eigene Formulierungen — siehe Hard Gate zu fremdem Fragen- und Schulungsmaterial.
+- Leitfragen sind eigene Formulierungen — siehe Hard Gate zu den Leitfragen.
 
 ## Test Conventions
 
@@ -173,27 +173,19 @@ das nur am Gutfall getestet ist, ist ungetestet. Testdaten sind erfunden und als
   bis sie neu gestartet wird.
 - **Projektgebundene Installation:** Das Plugin wird über `.claude/settings.json` im Projektordner
   aktiviert, nicht über die globalen Einstellungen.
-- **Leckprüfung in zwei Teilen (0021):** `werkzeug/leckpruefung.py` prüft allgemeine Regeln
-  (Schlüssel, Tailnet-Hosts und -Adressen, Heimatpfade, E-Mail-Adressen) und läuft überall, auch in
-  der CI. Kunden-, Personen- und Organisationsbegriffe sowie Begriffe aus fremden Unterlagen prüft
-  **nur** das values-Gate (`client_terms.py` aus einem lokalen Checkout von values, Standard
-  `~/Projects/values`, Pfad über `VALUES_DIR`) mit seiner privaten Liste (`~/.config/values/client_terms.json`). specwright hat
-  keine eigene Liste und keinen CI-Schlüssel dafür; solche Begriffe kommen in die Ergänzungsdatei
-  von values. Ohne values-Checkout oder Liste schlagen `werkzeug/pruefen.sh` und der Hook fehl (Exit 3).
+- **Leckprüfung (0021):** `werkzeug/leckpruefung.py` prüft allgemeine Regeln (Schlüssel,
+  Tailnet-Hosts und -Adressen, Heimatpfade, E-Mail-Adressen) und läuft überall, auch in der CI. Sie
+  führt keine Liste von Namen oder Begriffen; ob ein Text einen echten Kunden oder eine Person nennt,
+  prüft sie nicht — dafür gilt das Hard Gate zu erfundenen Daten.
 
 ## Vor dem Push
 
-- Einmal je Checkout: `werkzeug/hook-einrichten.sh` — der pre-push-Hook ruft die allgemeinen
-  Regeln und `client_terms.py pre-push --public`. Ein fremder Hook bleibt stehen; dann
+- Einmal je Checkout: `werkzeug/hook-einrichten.sh` — der pre-push-Hook ruft die Leckprüfung über
+  den Baum und bricht einen Push mit Befund ab. Ein fremder Hook bleibt stehen; dann
   `werkzeug/pruefen.sh` aus ihm aufrufen.
-- Von Hand jederzeit: `werkzeug/pruefen.sh` (allgemeine Regeln, dann `check-tree --public`).
+- Von Hand jederzeit: `werkzeug/pruefen.sh` (Exit 0 sauber, 1 Befund, 2 Aufruffehler).
 
-**Vor dem Veröffentlichen** (lokal, nie in der CI):
+**Vor dem Veröffentlichen:**
 
-- `python3 <values>/scripts/client_terms.py check-history --public --repo .` über den Commit, der
-  öffentlich wird.
-- `python3 werkzeug/leckpruefung.py --verlauf <basis>` für Nachrichten und Adressen der Commits.
-- `python3 werkzeug/naehe.py --referenz <lokale Kopie>` — misst die Nähe zur nicht öffentlichen
-  Referenz; die Kopie liegt außerhalb des Repos oder unter `referenz/` (ignoriert). Ins Protokoll
-  oder den PR gehören nur Befehl, Exit-Code und Anzahl, nie Text der Referenz; `--zeige` nur am
-  eigenen Rechner.
+- `python3 werkzeug/leckpruefung.py --verlauf <basis>` für Nachrichten und Adressen der Commits, die
+  öffentlich werden.

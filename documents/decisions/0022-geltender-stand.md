@@ -50,7 +50,7 @@ wem, ist für den Leser kein Grund, sondern Rauschen — und es kann Dinge preis
   stand, und lädt dazu ein, die Geschichte doch im Dokument zu suchen. Neu nummerieren kostet nur
   das Nachziehen der Verweise, und das prüft ein Test.
 - **Datum und Anlass im Kopf jedes Dokuments.** Verworfen: Für die Regel ohne Belang, und im
-  öffentlichen Repository eine Quelle für Angaben, die nicht öffentlich sein sollen.
+  öffentlichen Repository eine Quelle für Angaben, die nicht in die Öffentlichkeit gehören.
 
 ## Folgen
 
@@ -59,5 +59,5 @@ wem, ist für den Leser kein Grund, sondern Rauschen — und es kann Dinge preis
 - `tests/test_doku.py` prüft, dass jeder Markdown-Verweis auf `documents/decisions/*.md` im
   Repository auf eine vorhandene Datei zeigt, dass die Dokumente ab `0001` lückenlos nummeriert
   sind und dass `README.md` daneben liegt.
-- `werkzeug/pruefen.sh` (allgemeine Regeln und das Kundenbegriffe-Gate aus values, siehe
-  [0021](0021-leckpruefung-und-naehe.md)) läuft vor jedem Push auch über diese Dokumente.
+- `werkzeug/pruefen.sh` (die Leckprüfung, siehe [0021](0021-leckpruefung.md)) läuft vor jedem
+  Push auch über diese Dokumente.

@@ -1,7 +1,7 @@
 """Selbsttests für die Leckprüfung: `werkzeug/leckpruefung.py` (allgemeine Regeln),
-`werkzeug/pruefen.sh` (lokaler Einstieg mit values-Gate) und `werkzeug/hook-einrichten.sh`.
+`werkzeug/pruefen.sh` (lokaler Einstieg) und `werkzeug/hook-einrichten.sh` (pre-push-Hook).
 
-Vertrag: documents/decisions/0021-leckpruefung-und-naehe.md. Jede Regel läuft gegen einen echten
+Vertrag: documents/decisions/0021-leckpruefung.md. Jede Regel läuft gegen einen echten
 Verstoß (Exit 1) und gegen einen sauberen Text (Exit 0). Alle Repos, Adressen und Pfade sind erfunden
 und entstehen im Temp-Ordner. Was die Leckprüfung selbst finden würde — Schlüssel, Heimatpfade,
 fremde Adressen, Tailnet-Hosts — wird erst zur Laufzeit zusammengesetzt und steht nie wörtlich in
@@ -164,98 +164,94 @@ class EinstiegUndHook(unittest.TestCase):
         self.tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.tmp)
 
-    def test_pruefen_ohne_values_bricht_ab(self):
-        env = dict(os.environ, VALUES_DIR=os.path.join(self.tmp, "gibt-es-nicht"))
-        proc = subprocess.run(["bash", PRUEFEN], capture_output=True, text=True, env=env)
-        self.assertNotEqual(proc.returncode, 0)
-        self.assertEqual(proc.returncode, 3)
-        self.assertIn("values fehlt", proc.stderr)
-
     def repo_mit_werkzeug(self):
         repo = neues_repo(self.tmp, {"a.md": "sauber\n"})
-        shutil.copytree(WERKZEUG, os.path.join(repo, "werkzeug"))
+        shutil.copytree(WERKZEUG, os.path.join(repo, "werkzeug"),
+                        ignore=shutil.ignore_patterns("__pycache__"))
+        git(repo, "add", "-A")
+        git(repo, "commit", "-q", "-m", "Beispiel: Werkzeug")
         return repo
 
-    def attrappe_values(self):
-        """Ein erfundener values-Checkout, dessen client_terms.py seine Argumente und stdin in eine
-        Datei schreibt und mit 0 endet."""
-        values = os.path.join(self.tmp, "values")
-        os.makedirs(os.path.join(values, "scripts"))
-        protokoll = os.path.join(self.tmp, "aufruf.txt")
-        with open(os.path.join(values, "scripts", "client_terms.py"), "w") as f:
-            f.write("import sys\n"
-                    f"with open({protokoll!r}, 'w') as f:\n"
-                    "    f.write(' '.join(sys.argv[1:]) + '\\n' + sys.stdin.read())\n")
-        return values, protokoll
-
-    def hook_pfad(self, repo):
-        return os.path.join(repo, ".git", "hooks", "pre-push")
-
-    def einrichten(self, repo, values):
-        env = dict(os.environ, VALUES_DIR=values)
-        return subprocess.run(["bash", os.path.join(repo, "werkzeug", "hook-einrichten.sh")],
-                              capture_output=True, text=True, env=env)
-
-    def test_hook_ruft_beide_pruefungen_mit_public(self):
-        repo = self.repo_mit_werkzeug()
-        values, protokoll = self.attrappe_values()
-        proc = self.einrichten(repo, values)
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        hook = self.hook_pfad(repo)
-        self.assertTrue(os.stat(hook).st_mode & stat.S_IXUSR)
-        eingabe = "refs/heads/dev abc refs/heads/dev 000\n"
-        lauf = subprocess.run([hook, "origin", "beispiel-url"], cwd=repo, input=eingabe,
-                              capture_output=True, text=True)
-        self.assertEqual(lauf.returncode, 0, lauf.stdout + lauf.stderr)
-        with open(protokoll) as f:
-            aufruf = f.read()
-        self.assertTrue(aufruf.startswith("pre-push --public --repo "), aufruf)
-        self.assertIn("origin beispiel-url\n", aufruf)
-        self.assertIn(eingabe, aufruf)
-
-    def test_hook_blockiert_bei_leck_vor_values(self):
-        repo = self.repo_mit_werkzeug()
-        values, protokoll = self.attrappe_values()
-        self.assertEqual(self.einrichten(repo, values).returncode, 0)
+    def leck_einpflanzen(self, repo):
         with open(os.path.join(repo, "b.md"), "w") as f:
             f.write(f"Kontakt: {FREMDE_ADRESSE}\n")
         git(repo, "add", "b.md")
         git(repo, "commit", "-q", "-m", "Beispiel: Leck")
-        lauf = subprocess.run([self.hook_pfad(repo), "origin", "x"], cwd=repo, input="",
+
+    def pruefen(self, repo):
+        return subprocess.run(["bash", os.path.join(repo, "werkzeug", "pruefen.sh")],
                               capture_output=True, text=True)
+
+    def hook_pfad(self, repo):
+        return os.path.join(repo, ".git", "hooks", "pre-push")
+
+    def einrichten(self, repo):
+        return subprocess.run(["bash", os.path.join(repo, "werkzeug", "hook-einrichten.sh")],
+                              capture_output=True, text=True)
+
+    def hook_laufen(self, repo):
+        return subprocess.run([self.hook_pfad(repo), "origin", "beispiel-url"], cwd=repo,
+                              input="refs/heads/dev abc refs/heads/dev 000\n",
+                              capture_output=True, text=True)
+
+    def test_pruefen_sauber(self):
+        proc = self.pruefen(self.repo_mit_werkzeug())
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertEqual(proc.stdout, "")
+
+    def test_pruefen_blockiert_bei_leck(self):
+        repo = self.repo_mit_werkzeug()
+        self.leck_einpflanzen(repo)
+        proc = self.pruefen(repo)
+        self.assertEqual(proc.returncode, 1)
+        self.assertEqual(proc.stdout, "b.md:1: leck: email\n")
+
+    def test_pruefen_dieses_repo_ist_sauber(self):
+        proc = subprocess.run(["bash", PRUEFEN], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def test_hook_laesst_sauberen_push_durch(self):
+        repo = self.repo_mit_werkzeug()
+        proc = self.einrichten(repo)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertTrue(os.stat(self.hook_pfad(repo)).st_mode & stat.S_IXUSR)
+        lauf = self.hook_laufen(repo)
+        self.assertEqual(lauf.returncode, 0, lauf.stdout + lauf.stderr)
+
+    def test_hook_blockiert_bei_leck(self):
+        repo = self.repo_mit_werkzeug()
+        self.assertEqual(self.einrichten(repo).returncode, 0)
+        self.leck_einpflanzen(repo)
+        lauf = self.hook_laufen(repo)
         self.assertEqual(lauf.returncode, 1)
         self.assertIn("b.md:1: leck: email", lauf.stdout)
-        self.assertFalse(os.path.exists(protokoll))
+
+    def test_hook_ruft_nur_dieses_repo(self):
+        repo = self.repo_mit_werkzeug()
+        self.assertEqual(self.einrichten(repo).returncode, 0)
+        with open(self.hook_pfad(repo)) as f:
+            inhalt = f.read()
+        self.assertIn('"$repo/werkzeug/leckpruefung.py"', inhalt)
+        self.assertNotIn("HOME", inhalt)
+        self.assertNotIn("~", inhalt)
+
+    def test_eigener_hook_wird_ersetzt(self):
+        repo = self.repo_mit_werkzeug()
+        self.assertEqual(self.einrichten(repo).returncode, 0)
+        proc = self.einrichten(repo)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(self.hook_laufen(repo).returncode, 0)
 
     def test_fremder_hook_bleibt_stehen(self):
         repo = self.repo_mit_werkzeug()
-        values, _ = self.attrappe_values()
         hook = self.hook_pfad(repo)
         os.makedirs(os.path.dirname(hook), exist_ok=True)
         with open(hook, "w") as f:
             f.write("#!/bin/sh\necho eigener Beispiel-Hook\n")
-        proc = self.einrichten(repo, values)
+        proc = self.einrichten(repo)
         self.assertEqual(proc.returncode, 2)
         with open(hook) as f:
             self.assertEqual(f.read(), "#!/bin/sh\necho eigener Beispiel-Hook\n")
-
-    def test_hook_von_values_wird_ersetzt(self):
-        repo = self.repo_mit_werkzeug()
-        values, _ = self.attrappe_values()
-        hook = self.hook_pfad(repo)
-        os.makedirs(os.path.dirname(hook), exist_ok=True)
-        with open(hook, "w") as f:
-            f.write("#!/bin/sh\n# values: client-terms pre-push check\nexit 0\n")
-        self.assertEqual(self.einrichten(repo, values).returncode, 0)
-        with open(hook) as f:
-            self.assertIn("pre-push --public", f.read())
-
-    def test_einrichten_ohne_values_bricht_ab(self):
-        repo = self.repo_mit_werkzeug()
-        proc = self.einrichten(repo, os.path.join(self.tmp, "gibt-es-nicht"))
-        self.assertEqual(proc.returncode, 3)
-        self.assertIn("values fehlt", proc.stderr)
-        self.assertFalse(os.path.exists(self.hook_pfad(repo)))
 
 
 if __name__ == "__main__":

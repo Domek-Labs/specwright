@@ -1,4 +1,4 @@
-"""Selbsttests für `scripts/leitfragen.py`: der Fragenkatalog aus Abschnitt 3 von
+"""Selbsttests für `scripts/leitfragen.py`: die Leitfragen aus Abschnitt 3 von
 `documents/konzept.md`, ganz oder nach Blöcken.
 
 Vertrag: documents/decisions/0013-review-gegen-leitfragen.md, Blöcke, IDs und Schalter nach 0003.

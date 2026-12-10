@@ -9,11 +9,10 @@ Kompetenzen je Rolle und nach den laufenden Kosten, und eine Ausgabe auf einer S
 
 Der Katalog ist specwrights eigener: Jede Leitfrage fragt nach der Falle, die sie verhindert, oder
 nach dem Baustein, den sie füllt. Eine Frage, die so allgemein formuliert ist, dass jeder
-Projektleitfaden sie stellen könnte, liegt zu nah an fremden Fragenkatalogen. Und die Wertekette
+Projektleitfaden sie stellen könnte, sagt nicht, wofür ihre Antwort gebraucht wird. Und die Wertekette
 braucht einen Namen für die prüfbare Anforderung, die aus einem Wert folgt.
 
-Blöcke und IDs der Leitfragen: [0003](0003-bloecke-und-ids.md); Messung der Nähe zu fremden
-Unterlagen: [0021](0021-leckpruefung-und-naehe.md). Die Zusammenstellung selbst:
+Blöcke und IDs der Leitfragen: [0003](0003-bloecke-und-ids.md). Die Zusammenstellung selbst:
 [0009](0009-zusammenstellen.md).
 
 ## Entscheidung
@@ -110,7 +109,7 @@ Unterlagen: [0021](0021-leckpruefung-und-naehe.md). Die Zusammenstellung selbst:
 7. **Der Einseiter der Vorlage.** `vorlage/zusammenstellungen/einseiter.yaml`, Titel „Vorhaben auf
    einer Seite“, `sicht: auftraggeber`, `format: einseiter`, elf Felder. Jedes Feld ist eine Frage,
    die ein Lenkungskreis an das Vorhaben stellt, und zeigt die Bausteine, die sie ausführlich
-   beantworten — die Felder folgen den Bausteinen, nicht einer fremden Vorlage:
+   beantworten — die Felder folgen den Bausteinen:
 
    | Feld | Bausteine | warum dieses Feld |
    |---|---|---|
@@ -136,13 +135,9 @@ Unterlagen: [0021](0021-leckpruefung-und-naehe.md). Die Zusammenstellung selbst:
    und U7 fragen nach der Falle, die sie verhindern, oder nach dem Baustein, den sie füllen — etwa
    W3 nach der naheliegenden Erweiterung, die schriftlich ausgeschlossen wird, G5 nach dem Schritt,
    der sich nicht zurücknehmen lässt, und wer ihn freigibt, U7 nach der Stelle, an der jemand seine
-   eigene Arbeit prüft. Gemessen wird mit `werkzeug/naehe.py` gegen eine lokale, nicht öffentliche
-   Referenz ([0021](0021-leckpruefung-und-naehe.md)). Für diese Leitfragen gilt eine strengere
-   Grenze als die Schwelle des Werkzeugs: Verhältnis unter 0,50 und Stammüberdeckung unter 0,40.
-   Dieselbe Grenze gilt für die Kommentarzeilen `<ID>: …` dieser Leitfragen in
-   `vorlage/bausteine/` und ihren Kopien im Beispielvorhaben: Sie werden mit denselben Maßen
-   gemessen, und eine, die eine der beiden Grenzen erreicht, wird im Blickwinkel des Katalogs neu
-   formuliert, auf ihren Baustein zugeschnitten.
+   eigene Arbeit prüft. Dasselbe gilt für die Kommentarzeilen `<ID>: …` dieser Leitfragen in
+   `vorlage/bausteine/` und ihren Kopien im Beispielvorhaben: Sie sind auf ihren Baustein
+   zugeschnitten.
 
 9. **Reihenfolge und IDs sind fest.** Die Blöcke stehen in der Reihenfolge K, Warum, Gestaltung,
    Umsetzung ([0003](0003-bloecke-und-ids.md)); eine neue Formulierung ändert weder die Reihenfolge
@@ -204,9 +199,8 @@ Unterlagen: [0021](0021-leckpruefung-und-naehe.md). Die Zusammenstellung selbst:
   öffentlichen Norm definiert, und wer die Norm kennt, findet die Kette wieder. Ein eigenes Wort
   hätte Gate, Spaltennamen und jedes bestehende Vorhaben umbenannt, ohne etwas zu klären.
 - **Die Blöcke neu ordnen und die IDs neu zählen.** Verworfen, siehe Punkt 9.
-- **Alle Leitfragen neu formulieren.** Verworfen: Was die Messung nicht in die Nähe einer fremden
-  Unterlage rückt und schon nach Falle oder Baustein fragt, bleibt, wie es ist; jede Änderung am
-  Wortlaut ändert Kommentare, Beispiele und Tests mit.
+- **Alle Leitfragen neu formulieren.** Verworfen: Was schon nach Falle oder Baustein fragt, bleibt,
+  wie es ist; jede Änderung am Wortlaut ändert Kommentare, Beispiele und Tests mit.
 
 ## Folgen
 

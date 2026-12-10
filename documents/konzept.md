@@ -29,11 +29,11 @@ Alternativen stehen unter [`decisions/`](decisions/README.md).
 | Grundsatz | Folge |
 |---|---|
 | Die Lücken, die PRD und SDD gewöhnlich lassen — stille Betroffene, die Kette vom Wert zur prüfbaren Anforderung, Datenqualität, Grenzen der Autonomie, ob eine Regel im Code oder im Prompt steht —, sind der eigentliche Wert einer Spezifikation | Sie haben eigene Bausteine und eigene Leitfragen |
-| Ein Fragenkatalog, der dieselbe Tatsache aus mehreren Richtungen erfragt, erzeugt Widersprüche | Verdichten: jede Tatsache an einer Stelle, jede Leitfrage fragt etwas anderes |
+| Leitfragen, die dieselbe Tatsache aus mehreren Richtungen erfragen, erzeugen Widersprüche | Verdichten: jede Tatsache an einer Stelle, jede Leitfrage fragt etwas anderes |
 | Eine Frage, die man zweimal lesen muss, bekommt zwei verschiedene Antworten | Leitfragen sind kurz, eindeutig und nennen, was sie wissen wollen |
 | Fragen zu Change Management und Multiplikatoren setzen eine Organisation voraus | Nur bei mehreren Beteiligten |
 | Eine Tabellenkalkulation als Arbeitsformat ist schwer zu versionieren, zu prüfen und zusammenzustellen | Markdown im Repository |
-| Ein Fragenkatalog nützt erst, wenn seine Antworten in PRD und SDD landen | Jede Leitfrage nennt ihr Zielkapitel |
+| Leitfragen nützen erst, wenn ihre Antworten in PRD und SDD landen | Jede Leitfrage nennt ihr Zielkapitel |
 | **Wer der Kunde ist**, entscheidet in Auftragsarbeit alles Weitere: Endkunde, Generalunternehmer, Betreiber der Systeme | Block **K** steht vor Warum |
 | Eine Regel, deren Verletzung Schaden anrichtet, hält ein Hinweis im Prompt nicht zuverlässig — er wird überlesen, gekürzt oder anders ausgelegt | Jede prüfbare Regel ist ein Gate im Code mit Exit-Code und Test |
 
