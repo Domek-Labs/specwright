@@ -216,9 +216,8 @@ python3 werkzeug/leckpruefung.py
 
 Die Selbsttests brauchen nur die Standardbibliothek. `leckpruefung.py` prüft mit allgemeinen Regeln
 auf Schlüssel, interne Rechneradressen, Heimatpfade und E-Mail-Adressen; dieselbe Prüfung läuft in
-CI, ohne Geheimnis.
-Der Betreuer prüft vor jedem Push zusätzlich gegen eine eigene Liste von Kundenbezügen; Beitragende
-brauchen dafür nichts.
+CI, ohne Geheimnis. `werkzeug/hook-einrichten.sh` richtet einmal je Checkout einen pre-push-Hook
+ein, der sie vor jedem Push ausführt; von Hand tut es `werkzeug/pruefen.sh`.
 
 ## Lizenz
 

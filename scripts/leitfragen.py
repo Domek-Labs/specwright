@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Leitfragen: gibt den Fragenkatalog aus Abschnitt 3 von `documents/konzept.md` aus, ganz oder nach
+"""Leitfragen: gibt die Leitfragen aus Abschnitt 3 von `documents/konzept.md` aus, ganz oder nach
 Blöcken. Der Katalog dort ist die einzige Quelle der Leitfragen (Entscheidung 0002); ein Skilltext
 schreibt keine Frage ab, sondern ruft dieses Skript auf.
 

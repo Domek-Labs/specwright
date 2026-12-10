@@ -22,5 +22,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # Nur die allgemeinen Regeln; das values-Gate läuft lokal und vor dem Push (0021).
+      # Die allgemeinen Regeln der Leckprüfung, dieselben wie lokal und vor dem Push (0021).
       - run: python3 werkzeug/leckpruefung.py
