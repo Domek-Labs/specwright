@@ -199,15 +199,18 @@ bestehenden Systems in [0012](documents/decisions/0012-bestand-und-eingangsdokum
 
 ## Unterstützung
 
-specwright wird von einer Person offen gepflegt. Fehlermeldungen und Vorschläge sind als Issue
-willkommen; eine Antwortzeit wird nicht zugesagt, einen Supportvertrag gibt es nicht. Wer
-Unterstützung beim Einsatz im eigenen Unternehmen sucht, findet den Kontakt über das
-[GitHub-Profil](https://github.com/domek-at).
+specwright wird von einer Person offen gepflegt. Fragen, Fehlermeldungen und Vorschläge bitte über
+[Discussions](https://github.com/Domek-Labs/specwright/discussions); daraus entstehen bei Bedarf
+Issues. Eine Antwortzeit wird nicht zugesagt, einen Supportvertrag gibt es nicht. Wer Unterstützung
+beim Einsatz im eigenen Unternehmen sucht, findet den Kontakt über das
+[GitHub-Profil](https://github.com/scheinecker-dev).
 
 ## Mitwirken
 
-Maßstab für Beiträge ist [`AGENTS.md`](AGENTS.md): Konventionen, Prüfbefehle und harte Grenzen —
-etwa nur erfundene, als Beispiel gekennzeichnete Daten in Vorlagen und Tests. Vor einem Pull Request:
+Pull Requests von außen nehme ich derzeit nicht an; Ideen und Fehlerberichte sind in Discussions
+willkommen. Wer specwright für sich anpassen will, darf es unter der Lizenz forken. Maßstab für
+Änderungen ist [`AGENTS.md`](AGENTS.md): Konventionen, Prüfbefehle und harte Grenzen —
+etwa nur erfundene, als Beispiel gekennzeichnete Daten in Vorlagen und Tests. Vor jedem Commit:
 
 ```
 python3 -m unittest discover -s tests -q
